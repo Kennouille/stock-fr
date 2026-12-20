@@ -1,0 +1,78 @@
+:root { --warn: #b86e00; }
+
+/* El detalle reemplaza al plano dentro de la misma zona */
+.stage { overflow: auto; }
+.detail { display: none; padding: 20px 28px 40px; }
+.in-detail #plan { display: none; }
+.in-detail .detail { display: block; }
+
+.crumbs button { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+.crumbs button:hover { text-decoration: underline; }
+
+.dhead { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 18px; }
+.dhead h2 { margin: 0; font-size: 22px; }
+.dtools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.inl { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--muted); }
+.inl input { width: 64px; padding: 6px 8px; font: inherit; border: 1px solid var(--line); border-radius: var(--radius); }
+.empty { color: var(--muted); }
+
+/* Vista estantería: frente del rack, nivel más alto arriba */
+.rackfront { max-width: 900px; margin: 0 auto; padding: 0 12px; background: #fff;
+  border-left: 10px solid var(--accent); border-right: 10px solid var(--accent); }
+.lvl { position: relative; display: flex; border-bottom: 6px solid var(--accent); }
+.lvl-open { flex: 1; display: flex; align-items: center; gap: 14px; padding: 16px 12px; font: inherit;
+  border: 0; background: none; cursor: pointer; text-align: left; color: var(--ink); }
+.lvl-open:hover { background: #eef3f6; }
+.lvl-code { width: 48px; font-size: 18px; font-weight: 700; }
+.cells { flex: 1; display: flex; gap: 4px; height: 38px; align-items: center; }
+.cells em { color: var(--muted); font-size: 13px; }
+.cell { flex: 1; max-width: 80px; height: 100%; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.cell.used { background: var(--accent); border-color: var(--accent); }
+.cell.low { background: var(--warn); border-color: var(--warn); }
+.lvl-occ { width: 56px; text-align: right; color: var(--muted); }
+.x { position: absolute; top: 6px; right: 8px; width: 26px; height: 26px; font-size: 18px; line-height: 1;
+  border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--danger); cursor: pointer; }
+.x:hover { border-color: var(--danger); }
+
+/* Vista nivel: una ficha por ubicación */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.tile { position: relative; min-height: 100px; padding: 12px 14px; border: 2px solid var(--line);
+  border-radius: 8px; background: #fff; cursor: pointer; }
+.tile.used { border-color: var(--accent); background: #e8f1f5; }
+.tile.low { border-color: var(--warn); background: #fbf1de; }
+.tile.sel { box-shadow: 0 0 0 3px var(--ink); }
+.tile b { display: block; font-size: 20px; }
+.tile .an { display: block; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile .qt { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.tile .x { top: 6px; right: 6px; }
+
+/* Artículos (paleta y panel lateral) */
+.arts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.art { padding: 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.art img { display: block; max-width: 100%; max-height: 140px; margin: 0 auto 8px; border-radius: 4px; }
+.art b { display: block; }
+.art small { color: var(--muted); }
+.alert { margin-top: 8px; padding: 5px 8px; border-radius: 4px; background: #fbf1de; color: var(--warn); font-size: 13px; }
+
+/* Etapa 3: buscador y ajuste de stock */
+.search { position: relative; width: 300px; }
+.search input { width: 100%; padding: 7px 10px; font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.qres { position: absolute; top: 100%; left: 0; right: 0; z-index: 20; margin-top: 4px; max-height: 360px; overflow: auto;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 6px 18px rgba(28, 37, 48, .12); }
+.qres button { display: block; width: 100%; padding: 9px 12px; font: inherit; text-align: left; color: var(--ink);
+  border: 0; border-bottom: 1px solid #eef0f2; background: none; cursor: pointer; }
+.qres button:hover { background: #eef3f6; }
+.qres span { margin-left: 8px; font-size: 13px; color: var(--muted); }
+.qres em { display: block; font-size: 13px; font-style: normal; color: var(--accent); }
+.qres p { margin: 0; padding: 10px 12px; color: var(--muted); }
+.art .btn.block { margin-top: 10px; }
+#stockDlg img { display: block; max-height: 140px; margin: 0 auto 12px; border-radius: 6px; }
+#stockDlg img[hidden] { display: none; }
+#stkInfo { margin-bottom: 14px; }
+.qty { display: flex; gap: 8px; }
+.qty input { text-align: center; margin-top: 0; }
+
+/* Campo de código QR en el panel */
+.qrrow { display: flex; gap: 6px; }
+.qrrow input { flex: 1; min-width: 0; }
+.qrrow .btn { margin-top: 3px; padding: 6px 10px; }
